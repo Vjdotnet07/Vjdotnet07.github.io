@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vijay Narayan Mishra — Senior .NET Backend Engineer | TechClarityWithVijay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#080D19',
+        'slate-navy': '#101827',
+        'electric-blue': '#3B82F6',
+        'cyan-accent': '#22D3EE',
+        'crisp-white': '#F8FAFC',
+        'muted-slate': '#94A3B8',
+        'surface': '#080D19',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0C1322',
+        'surface-container': '#101827',
+        'surface-container-high': '#161B28',
+        'surface-container-highest': '#1E2638',
+        'on-surface-variant': '#94A3B8',
+        'primary': '#2573E6',
+        'on-primary': '#060607',
+        'primary-container': '#002E6A',
+        'on-primary-container': '#D8E2FF',
+        'secondary': '#22D3EE',
+        'on-secondary': '#080D19',
+        'secondary-container': '#00363E',
+        'on-secondary-container': '#A2EEFF',
+        'outline': '#2B303E',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#080D19',
+        'warning': '#F59E0B',
+        'on-warning': '#080D19',
+        'error': '#EF4444',
+        'on-error': '#1C1C1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '400ms',
+        'expand-panel': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'expand-panel': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'expand-panel': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-section { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+<meta content="Vijay Narayan Mishra is a Senior .NET Backend Engineer with 7+ years of experience in C#, ASP.NET Core, REST APIs, SQL Server, enterprise application development, and performance optimization." name="description"/><meta content="Vijay Narayan Mishra | Senior .NET Backend Engineer" property="og:title"/><meta content="Explore Vijay’s .NET backend engineering experience, enterprise projects, technical skills, and career achievements." property="og:description"/><meta content="website" property="og:type"/><meta content="https://vjdotnet07.github.io/" property="og:url"/><meta content="#080D19" name="theme-color"/></head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+<div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- 3. STICKY NAVIGATION BAR -->
+<header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+<a class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary rounded-sm" href="#home">
+<span aria-hidden="true" class="px-2.5 h-8 rounded bg-primary-container border border-electric-blue/40 flex items-center justify-center font-mono text-mono-md text-secondary">VNM</span>
+<span class="font-headline text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">TechClarityWithVijay</span>
+</a>
+<nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-gutter-lg">
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#home">Home</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#about">About</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#experience">Experience</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#skills">Skills</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#projects">Projects</a><a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" href="#github">GitHub</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#achievements">Achievements</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#certifications">Certifications</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-gutter-sm">
+<!-- COMPONENT: button-with-icon -->
+<button class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-electric-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary whitespace-nowrap" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" onclick="openResumeModal()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">download</span>
+<span class="font-label text-label-lg font-medium" data-design-text-token="label-lg">Download Resume</span>
+</button>
+<!-- COMPONENT: button-icon -->
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-electric-blue transition-colors duration-state-change" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="mobile-menu-btn" onclick="toggleMobileMenu()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-lg" id="mobile-menu-icon">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer -->
+<div class="xl:hidden bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-md" hidden="" id="mobile-menu">
+<nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-sm">
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#home" onclick="closeMobileMenu()">Home</a>
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#about" onclick="closeMobileMenu()">About</a>
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#experience" onclick="closeMobileMenu()">Experience</a>
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#skills" onclick="closeMobileMenu()">Skills</a>
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#projects" onclick="closeMobileMenu()">Projects</a><a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#github">GitHub</a>
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#achievements" onclick="closeMobileMenu()">Achievements</a>
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#certifications" onclick="closeMobileMenu()">Certifications</a>
+<a class="px-gutter-sm py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" href="#contact" onclick="closeMobileMenu()">Contact</a>
+<button class="mt-2 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label" onclick="closeMobileMenu(); openResumeModal();" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">download</span>
+<span class="font-label text-label-lg font-medium" data-design-text-token="label-lg">Download Resume</span>
+</button>
+</nav>
+</div>
+</header>
+<main class="flex-1">
+<!-- 4. HERO SECTION -->
+<section class="relative overflow-hidden border-b border-outline-variant bg-surface py-section-sm lg:py-section-lg" id="home">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+<!-- Left Column: Positioning, Copy, Metrics, CTAs -->
+<div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+<div class="flex flex-wrap items-center gap-gutter-sm">
+<!-- COMPONENT: badge-status -->
+<span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-mono" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status">
+<span aria-hidden="true" class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Senior .NET Backend Engineer</span>
+</span>
+<span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Delhi, India</span>
+</div>
+<h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Engineering Scalable Backend Solutions for Real-World Business Challenges.
+            </h1>
+<div class="flex flex-col gap-gutter-sm max-w-prose">
+<p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                Hi, I'm <strong class="font-semibold text-on-surface">Vijay Narayan Mishra</strong>. Senior .NET Backend Engineer building scalable enterprise applications, high-performance REST APIs, and reliable backend systems.
+              </p>
+<p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                I bring 7+ years of experience across enterprise technology, financial services, healthcare, insurance, e-commerce, and logistics.
+              </p>
+</div>
+<!-- 3 Animated Metric Counters -->
+<div class="grid grid-cols-3 gap-gutter-md py-gutter-md border-y border-outline-variant">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-electric-blue tabular-nums counter" data-design-text-token="display-md" data-suffix="+" data-target="7">7+</span>
+<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Years Experience</span>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-secondary tabular-nums counter" data-design-text-token="display-md" data-suffix="" data-target="4">4</span>
+<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Organizations</span>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-on-surface tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="40">40%</span>
+<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Faster Deployments</span>
+</div>
+</div>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center gap-gutter-md">
+<!-- COMPONENT: button-primary -->
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change hover:bg-electric-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="#projects">
+<span class="font-label text-label-lg font-medium" data-design-text-token="label-lg">Explore My Work</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_forward</span>
+</a>
+<!-- COMPONENT: button-secondary -->
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container border border-outline text-on-surface font-label transition-colors duration-state-change ease-state-change hover:border-electric-blue hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" onclick="openResumeModal()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">download</span>
+<span class="font-label text-label-lg font-medium" data-design-text-token="label-lg">Download Resume</span>
+</button>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-sm py-2 font-label text-label-lg text-secondary hover:text-electric-blue transition-colors duration-state-change" data-design-text-token="label-lg" href="#contact">
+<span>Let's Connect</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_outward</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Backend Architecture & C# Code Visual -->
+<div class="lg:col-span-5 flex flex-col gap-gutter-md">
+<div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">terminal</span>
+<span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">IllustrativeBackendFlow.cs</span>
+</div>
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">ASP.NET Core</span>
+</div>
+<pre class="font-mono text-mono-sm text-on-surface-variant overflow-x-auto leading-relaxed"><code><span class="text-electric-blue">public async</span> Task&lt;Result&lt;PayoutDto&gt;&gt; <span class="text-secondary">ProcessAsync</span>(
+    Guid transactionId, CancellationToken ct)
+{
+    <span class="text-electric-blue">var</span> tx = <span class="text-electric-blue">await</span> _repo.GetIndexedAsync(transactionId, ct);
+    <span class="text-electric-blue">if</span> (tx <span class="text-electric-blue">is null</span>) <span class="text-electric-blue">return</span> Result.NotFound();
+
+    <span class="text-electric-blue">var</span> gst = <span class="text-electric-blue">await</span> _clearTaxClient.VerifyAsync(tx, ct);
+    <span class="text-electric-blue">await</span> _sqlExecutor.CommitBatchAsync(tx, gst, ct);
+    <span class="text-electric-blue">return</span> Result.Ok(tx.ToDto());
+}</code></pre>
+<!-- Architecture Flow Diagram (SVG) -->
+<div class="rounded bg-surface-container-low border border-outline-variant p-gutter-md">
+<div class="flex items-center justify-between mb-gutter-sm">
+<span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enterprise Request Pipeline</span>
+<span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">98% Defect Reduction</span>
+</div>
+<svg aria-label="Backend architecture flow connecting REST API Gateway, Clean Architecture Services, SQL Server, and Azure DevOps" class="w-full h-auto" role="img" viewbox="0 0 420 92">
+<line stroke="#3B82F6" stroke-dasharray="4 3" stroke-width="1.5" x1="88" x2="142" y1="46" y2="46"></line>
+<line stroke="#22D3EE" stroke-dasharray="4 3" stroke-width="1.5" x1="238" x2="292" y1="46" y2="46"></line>
+<rect fill="#101827" height="52" rx="8" stroke="#2B303E" width="80" x="8" y="20"></rect>
+<text fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="48" y="43">REST API</text>
+<text fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" x="48" y="59">Swagger</text>
+<rect fill="#002E6A" height="60" rx="8" stroke="#3B82F6" width="96" x="142" y="16"></rect>
+<text fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="190" y="42">.NET Core</text>
+<text fill="#D8E2FF" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" x="190" y="58">Clean Arch</text>
+<rect fill="#101827" height="52" rx="8" stroke="#22D3EE" width="120" x="292" y="20"></rect>
+<text fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="352" y="43">SQL Server</text>
+<text fill="#A2EEFF" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" x="352" y="59">Indexed Queries</text>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. ABOUT ME -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface-container-low reveal-section" id="about">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+<div class="lg:col-span-5 flex flex-col gap-gutter-md">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">01 / ABOUT ME</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+              Beyond Writing Code. Engineering Solutions.
+            </h2>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Enterprise Backend Engineer | Scalable Application Development | API Engineering | Performance Optimization | Generative AI
+            </p>
+<div class="mt-gutter-sm rounded-lg bg-surface-container border border-outline-variant overflow-hidden max-w-sm">
+<img alt="Vijay Narayan Mishra, Senior .NET Backend Engineer" class="w-full aspect-[3/4] object-cover object-top block" src="assets/profile.jpeg"/>
+</div>
+</div>
+<div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+<div class="flex flex-col gap-gutter-md max-w-prose">
+<p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+                I am a Senior .NET Backend Engineer with over 7 years of professional experience developing enterprise-grade applications using C#, ASP.NET Core, ASP.NET MVC, REST APIs, and SQL Server. My experience spans financial services, healthcare, insurance, e-commerce, and logistics.
+              </p>
+<p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Throughout my career, I have contributed to enterprise application modernization, backend performance optimization, API integrations, database optimization, and production reliability.
+              </p>
+<p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                I focus on building maintainable, scalable, and secure software using Clean Architecture, SOLID principles, and proven design patterns. I am also expanding my expertise in Generative AI and exploring how AI-powered capabilities can be integrated into modern .NET applications.
+              </p>
+</div>
+<!-- Four Highlight Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+<!-- COMPONENT: card-elevated -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">dns</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Backend Engineering</h3>
+<p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">Clean Architecture, SOLID principles, and resilient RESTful APIs built with C# and ASP.NET Core.</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary text-headline-md">domain</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Enterprise Application Development</h3>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mission-critical systems across financial services, healthcare, insurance, e-commerce, and logistics.</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">speed</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Performance Optimization</h3>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SQL Server indexing, query tuning, API latency reduction, and automated Azure DevOps CI/CD pipelines.</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-outline transition-colors duration-state-change" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary text-headline-md">psychology</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Generative AI &amp; Modern Technologies</h3>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Developing practical skills in LLM fundamentals, RAG, MCP, and AI integration with .NET.</p>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. PROFESSIONAL EXPERIENCE -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface reveal-section" id="experience">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+<div class="flex flex-col gap-gutter-sm mb-gutter-xl max-w-2xl">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">02 / CAREER TIMELINE</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Professional Experience</h2>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Over 7 years delivering enterprise backend systems across four global technology organizations.
+            </p>
+</div>
+<div class="relative pl-6 sm:pl-8 border-l border-outline flex flex-col gap-gutter-lg">
+<!-- Role 1: TCS -->
+<article class="relative rounded-lg bg-surface-container border border-electric-blue/50 p-gutter-lg">
+<span aria-hidden="true" class="absolute -left-8 sm:-left-10 top-7 w-4 h-4 rounded-full bg-electric-blue border-4 border-surface"></span>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-md">
+<div class="w-12 h-12 rounded-md bg-primary-container border border-electric-blue/40 flex items-center justify-center font-headline text-title-md text-on-primary-container shrink-0">TCS</div>
+<div>
+<div class="flex flex-wrap items-center gap-gutter-sm">
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">TCS (Tata Consultancy Services)</h3>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Current Role</span>
+</div>
+<p class="font-body text-body-md text-secondary" data-design-text-token="body-md">Assistant Consultant</p>
+</div>
+</div>
+<div class="flex items-center gap-gutter-md">
+<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">August 2026 – Present</span>
+<button aria-expanded="true" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface hover:border-electric-blue transition-colors duration-state-change" onclick="togglePanel('exp-tcs', this)" type="button">
+<span>Hide Details</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change rotate-180">expand_more</span>
+</button>
+</div>
+</div>
+<div class="mt-gutter-md pt-gutter-md border-t border-outline-variant" id="exp-tcs">
+<ul class="flex flex-col gap-gutter-sm list-disc pl-5 text-body-md text-on-surface-variant">
+<li>Developing scalable backend services using ASP.NET Core, C#, and REST APIs.</li>
+<li>Optimizing SQL queries and backend processes to improve application performance.</li>
+<li>Collaborating with clients and cross-functional teams to understand requirements and deliver solutions.</li>
+</ul>
+</div>
+</article>
+<!-- Role 2: Deloitte -->
+<article class="relative rounded-lg bg-surface-container border border-outline-variant p-gutter-lg hover:border-outline transition-colors duration-state-change">
+<span aria-hidden="true" class="absolute -left-8 sm:-left-10 top-7 w-4 h-4 rounded-full bg-surface-container-highest border-2 border-electric-blue"></span>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-md">
+<div class="w-12 h-12 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center font-headline text-title-md text-on-surface shrink-0">DLT</div>
+<div>
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Deloitte</h3>
+<p class="font-body text-body-md text-electric-blue" data-design-text-token="body-md">Consultant</p>
+</div>
+</div>
+<div class="flex items-center gap-gutter-md">
+<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">January 2022 – August 2026</span>
+<button aria-expanded="false" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface hover:border-electric-blue transition-colors duration-state-change" onclick="togglePanel('exp-deloitte', this)" type="button">
+<span>View Details</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change">expand_more</span>
+</button>
+</div>
+</div>
+<div class="mt-gutter-md pt-gutter-md border-t border-outline-variant" hidden="" id="exp-deloitte">
+<ul class="flex flex-col gap-gutter-sm list-disc pl-5 text-body-md text-on-surface-variant">
+<li>Improved API performance by 30% through SQL query optimization, indexing, and efficient data handling.</li>
+<li>Provided L3 production support for critical financial systems, reducing recurring defects by approximately 98%.</li>
+<li>Developed scalable REST APIs integrating ClearTax APIs for GST and e-invoicing.</li>
+<li>Implemented Azure DevOps deployment pipelines, reducing deployment time by 40%.</li>
+<li>Contributed to enterprise system modernization, scalability, and application reliability.</li>
+</ul>
+</div>
+</article>
+<!-- Role 3: Infosys -->
+<article class="relative rounded-lg bg-surface-container border border-outline-variant p-gutter-lg hover:border-outline transition-colors duration-state-change">
+<span aria-hidden="true" class="absolute -left-8 sm:-left-10 top-7 w-4 h-4 rounded-full bg-surface-container-highest border-2 border-outline"></span>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-md">
+<div class="w-12 h-12 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center font-headline text-title-md text-on-surface shrink-0">INF</div>
+<div>
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Infosys</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Senior System Engineer</p>
+</div>
+</div>
+<div class="flex items-center gap-gutter-md">
+<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">November 2020 – January 2022</span>
+<button aria-expanded="false" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface hover:border-electric-blue transition-colors duration-state-change" onclick="togglePanel('exp-infosys', this)" type="button">
+<span>View Details</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change">expand_more</span>
+</button>
+</div>
+</div>
+<div class="mt-gutter-md pt-gutter-md border-t border-outline-variant" hidden="" id="exp-infosys">
+<ul class="flex flex-col gap-gutter-sm list-disc pl-5 text-body-md text-on-surface-variant">
+<li>Delivered enterprise-grade applications in Agile environments.</li>
+<li>Reduced issue resolution time by 25% through root cause analysis and production support.</li>
+<li>Improved application stability through code optimization and UAT coordination.</li>
+<li>Contributed to scalable backend systems using ASP.NET and SQL Server.</li>
+</ul>
+</div>
+</article>
+<!-- Role 4: Capital Numbers -->
+<article class="relative rounded-lg bg-surface-container border border-outline-variant p-gutter-lg hover:border-outline transition-colors duration-state-change">
+<span aria-hidden="true" class="absolute -left-8 sm:-left-10 top-7 w-4 h-4 rounded-full bg-surface-container-highest border-2 border-outline"></span>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-md">
+<div class="w-12 h-12 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center font-headline text-title-md text-on-surface shrink-0">CN</div>
+<div>
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Capital Numbers</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">ASP.NET Developer</p>
+</div>
+</div>
+<div class="flex items-center gap-gutter-md">
+<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">October 2018 – October 2020</span>
+<button aria-expanded="false" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface hover:border-electric-blue transition-colors duration-state-change" onclick="togglePanel('exp-cn', this)" type="button">
+<span>View Details</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change">expand_more</span>
+</button>
+</div>
+</div>
+<div class="mt-gutter-md pt-gutter-md border-t border-outline-variant" hidden="" id="exp-cn">
+<ul class="flex flex-col gap-gutter-sm list-disc pl-5 text-body-md text-on-surface-variant">
+<li>Developed high-traffic e-commerce applications.</li>
+<li>Contributed to business growth through application optimization and scalable backend development.</li>
+<li>Optimized database performance through query tuning and schema design.</li>
+<li>Managed the complete development lifecycle, from design and development to deployment and client interaction.</li>
+</ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 7. TECHNICAL SKILLS -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface-container-low reveal-section" id="skills">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+<div class="flex flex-col gap-gutter-sm mb-gutter-xl max-w-2xl">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">03 / TECHNICAL CAPABILITIES</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Technical Skills</h2>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Core .NET backend engineering stack paired with database optimization, DevOps automation, and developing AI integration capabilities.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+<!-- Category 1: Backend Development -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">code</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Backend Development</h3>
+</div>
+<span class="font-label text-label-sm text-electric-blue" data-design-text-token="label-sm">Core</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-11/12 bg-electric-blue rounded-full"></div></div>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">C#</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">ASP.NET Core</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">ASP.NET MVC</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">ASP.NET Web API</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">RESTful APIs</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">LINQ</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Entity Framework</span>
+</div>
+</article>
+<!-- Category 2: Architecture & Engineering -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">account_tree</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Architecture &amp; Engineering</h3>
+</div>
+<span class="font-label text-label-sm text-electric-blue" data-design-text-token="label-sm">Core</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-10/12 bg-electric-blue rounded-full"></div></div>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Clean Architecture</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">SOLID Principles</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container border border-secondary/30 font-mono text-mono-sm text-on-secondary-container">Microservices (Basic)</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Repository Pattern</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Factory Pattern</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Dependency Injection</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Design Patterns</span>
+</div>
+</article>
+<!-- Category 3: Database -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">database</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Database</h3>
+</div>
+<span class="font-label text-label-sm text-electric-blue" data-design-text-token="label-sm">Core</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-11/12 bg-electric-blue rounded-full"></div></div>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Microsoft SQL Server</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">SQL Joins</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Stored Procedures</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Indexing</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Query Optimization</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Database Design</span>
+</div>
+</article>
+<!-- Category 4: Cloud & DevOps -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">cloud_upload</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cloud &amp; DevOps</h3>
+</div>
+<span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Production</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-9/12 bg-electric-blue rounded-full"></div></div>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Azure DevOps</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">CI/CD Pipelines</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Git</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">TFS</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">IIS Deployment</span>
+</div>
+</article>
+<!-- Category 5: Testing & Tools -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">build</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Testing &amp; Tools</h3>
+</div>
+<span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Production</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-10/12 bg-electric-blue rounded-full"></div></div>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Swagger</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Postman</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">NUnit</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Jira</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Crystal Reports</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Code Reviews</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">Agile / Scrum</span>
+</div>
+</article>
+<!-- Category 6: Emerging Technologies -->
+<article class="h-full rounded-lg bg-surface-container border border-secondary/40 p-gutter-lg flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary">auto_awesome</span>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Emerging Technologies</h3>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Developing</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div class="h-full w-5/12 bg-secondary rounded-full"></div></div>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-3 py-1 rounded-full bg-secondary-container border border-secondary/30 font-mono text-mono-sm text-on-secondary-container">Generative AI</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container border border-secondary/30 font-mono text-mono-sm text-on-secondary-container">LLM Fundamentals</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container border border-secondary/30 font-mono text-mono-sm text-on-secondary-container">AI Integration with .NET</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 8. FEATURED PROJECTS -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface reveal-section" id="projects">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+<div class="flex flex-col gap-gutter-sm mb-gutter-xl max-w-2xl">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">04 / ENTERPRISE CASE STUDIES</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Featured Projects</h2>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Production enterprise systems across financial services, healthcare, insurance, and global e-commerce.
+            </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+<!-- Project 1 -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-electric-blue transition-colors duration-state-change" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div class="flex flex-col gap-gutter-md">
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Financial Services &amp; Logistics</span>
+<span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">+35% Efficiency</span>
+</div>
+<header>
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Expense Management / Procurement-to-Pay System</h3>
+<p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Clients: Allcargo, Exide, NCDEX</p>
+</header>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Developed and enhanced an enterprise Procurement-to-Pay platform processing high-volume financial transactions and invoices across multiple clients.
+                </p>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">ASP.NET Core</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">C#</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">SQL Server</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">REST APIs</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">ClearTax APIs</span>
+</div>
+<!-- Expandable Case Study -->
+<div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant" hidden="" id="proj-1">
+<p><strong class="text-on-surface">Project Overview:</strong> Multi-client enterprise Procurement-to-Pay platform handling high-volume invoice and financial workflows.</p>
+<p><strong class="text-on-surface">Business Challenge:</strong> High transaction volumes and strict GST/e-invoicing compliance created processing bottlenecks and reporting deadlines.</p>
+<p><strong class="text-on-surface">Technical Solution:</strong> Built modular REST APIs in ASP.NET Core integrated with ClearTax APIs alongside tuned SQL Server queries and reporting pipelines.</p>
+<p><strong class="text-on-surface">My Contributions:</strong> Integrated ClearTax APIs for GST/e-invoicing, tuned backend &amp; database performance, and delivered 50% of the reporting module within four months.</p>
+<p><strong class="text-on-surface">Measurable Impact:</strong> 35% improvement in processing efficiency and timely compliance workflow delivery across Allcargo, Exide, and NCDEX.</p>
+</div>
+</div>
+<footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+<button aria-expanded="false" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-electric-blue hover:text-secondary transition-colors duration-state-change" onclick="toggleCaseStudy('proj-1', this)" type="button">
+<span>View Case Study</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change">expand_more</span>
+</button>
+</footer>
+</article>
+<!-- Project 2 -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-electric-blue transition-colors duration-state-change" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div class="flex flex-col gap-gutter-md">
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Healthcare</span>
+<span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">+30% Performance</span>
+</div>
+<header>
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Healthcare Management System</h3>
+<p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Client: Medanta Hospital</p>
+</header>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Developed healthcare application components for patient information processing, billing, and reporting.
+                </p>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">ASP.NET</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">C#</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">SQL Server</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Reporting</span>
+</div>
+<div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant" hidden="" id="proj-2">
+<p><strong class="text-on-surface">Project Overview:</strong> Clinical and administrative backend modules supporting patient records, billing, and operational reporting.</p>
+<p><strong class="text-on-surface">Business Challenge:</strong> Manual billing steps and slow database queries delayed patient billing and administrative reporting.</p>
+<p><strong class="text-on-surface">Technical Solution:</strong> Optimized SQL Server queries and backend processing while automating billing, payment, and reporting workflows in ASP.NET.</p>
+<p><strong class="text-on-surface">My Contributions:</strong> Optimized database queries, automated billing and payment workflows, and developed patient and billing reporting modules.</p>
+<p><strong class="text-on-surface">Measurable Impact:</strong> 30% application performance improvement and streamlined hospital billing operations.</p>
+</div>
+</div>
+<footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+<button aria-expanded="false" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-electric-blue hover:text-secondary transition-colors duration-state-change" onclick="toggleCaseStudy('proj-2', this)" type="button">
+<span>View Case Study</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change">expand_more</span>
+</button>
+</footer>
+</article>
+<!-- Project 3 -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-electric-blue transition-colors duration-state-change" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div class="flex flex-col gap-gutter-md">
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Insurance</span>
+<span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">-25% API Latency</span>
+</div>
+<header>
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Insurance Claim Payout System</h3>
+<p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Client: PNB MetLife</p>
+</header>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Developed a secure insurance claim processing system integrating multiple vendor APIs for financial transactions.
+                </p>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">ASP.NET</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">C#</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Web API</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">SQL Server</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Vendor APIs</span>
+</div>
+<div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant" hidden="" id="proj-3">
+<p><strong class="text-on-surface">Project Overview:</strong> Secure claim payout platform coordinating multi-vendor API integrations for financial disbursements.</p>
+<p><strong class="text-on-surface">Business Challenge:</strong> Tightly coupled vendor integrations and API latency affected claim processing responsiveness and maintainability.</p>
+<p><strong class="text-on-surface">Technical Solution:</strong> Built modular RESTful Web APIs structured around SOLID principles and streamlined SQL Server data access.</p>
+<p><strong class="text-on-surface">My Contributions:</strong> Built RESTful APIs using SOLID principles, improved modularity, and supported reliable claim payout workflows.</p>
+<p><strong class="text-on-surface">Measurable Impact:</strong> Reduced API latency by 25% with stronger maintainability across vendor integrations.</p>
+</div>
+</div>
+<footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+<button aria-expanded="false" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-electric-blue hover:text-secondary transition-colors duration-state-change" onclick="toggleCaseStudy('proj-3', this)" type="button">
+<span>View Case Study</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change">expand_more</span>
+</button>
+</footer>
+</article>
+<!-- Project 4 -->
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-electric-blue transition-colors duration-state-change" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+<div class="flex flex-col gap-gutter-md">
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">E-Commerce</span>
+<span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">60–70% Revenue Growth</span>
+</div>
+<header>
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">E-Commerce Web Application</h3>
+<p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Client: Mrs Nelson's – US Client</p>
+</header>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Contributed to the development and optimization of a high-traffic e-commerce platform supporting business expansion.
+                </p>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">ASP.NET MVC</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">C#</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">SQL Server</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Web APIs</span>
+</div>
+<div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm text-body-sm text-on-surface-variant" hidden="" id="proj-4">
+<p><strong class="text-on-surface">Project Overview:</strong> High-traffic US e-commerce web application engineered for scale and global business operations.</p>
+<p><strong class="text-on-surface">Business Challenge:</strong> Growing traffic and expanding product operations required stronger backend scalability and database throughput.</p>
+<p><strong class="text-on-surface">Technical Solution:</strong> Enhanced ASP.NET MVC and Web API services with SQL Server schema design and query tuning.</p>
+<p><strong class="text-on-surface">My Contributions:</strong> Delivered end-to-end development, deployment, maintenance, and backend performance optimization.</p>
+<p><strong class="text-on-surface">Measurable Impact:</strong> Contributed to 60–70% business revenue growth while supporting reliable global operations.</p>
+</div>
+</div>
+<footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+<button aria-expanded="false" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-electric-blue hover:text-secondary transition-colors duration-state-change" onclick="toggleCaseStudy('proj-4', this)" type="button">
+<span>View Case Study</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md transition-transform duration-state-change">expand_more</span>
+</button>
+</footer>
+</article>
+</div>
+</div>
+</section>
+<!-- 9. CAREER ACHIEVEMENTS -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface-container-low reveal-section" id="achievements">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+<div class="flex flex-col gap-gutter-sm mb-gutter-xl max-w-2xl">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">05 / QUANTIFIABLE IMPACT</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Career Achievements</h2>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Measurable engineering outcomes across API performance, deployment automation, and production reliability.
+            </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-electric-blue tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="30">30%</span>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">API Performance Improvement at Deloitte</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-secondary tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="40">40%</span>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Faster Deployment Through Azure DevOps Pipelines</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-electric-blue tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="98">98%</span>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reduction in Recurring Production Defects</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-secondary tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="35">35%</span>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Improved Procurement-to-Pay Processing Efficiency</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-on-surface tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="30">30%</span>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Healthcare Application Performance Improvement</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+<span class="font-display text-display-md-mobile md:text-display-md text-on-surface tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="25">25%</span>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reduced Insurance API Latency</p>
+</article>
+<article class="h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs sm:col-span-2 lg:col-span-2">
+<span class="font-display text-display-md-mobile md:text-display-md text-electric-blue tabular-nums counter" data-design-text-token="display-md" data-suffix="%" data-target="25">25%</span>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Faster Production Issue Resolution at Infosys</p>
+</article>
+</div>
+</div>
+</section>
+<!-- 10. CERTIFICATIONS & EDUCATION -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface reveal-section" id="certifications">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+<div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+<div>
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">06 / CREDENTIALS</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface mt-1" data-design-text-token="display-md">Certifications</h2>
+</div>
+<div class="flex flex-col gap-gutter-md">
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+<div class="w-12 h-12 rounded-md bg-secondary-container flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary">verified</span>
+</div>
+<div>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Generative AI Level 1 Certification</h3>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">AI &amp; LLM Foundations</p>
+</div>
+</article>
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+<div class="w-12 h-12 rounded-md bg-primary-container flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-on-primary-container">verified</span>
+</div>
+<div>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">ASP.NET MVC Course Certification</h3>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">.NET Web Application Architecture</p>
+</div>
+</article>
+</div>
+</div>
+<div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+<div>
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">ACADEMIC FOUNDATION</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface mt-1" data-design-text-token="display-md">Education</h2>
+</div>
+<div class="relative pl-6 border-l border-outline">
+<article class="relative rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="absolute -left-8 top-7 w-4 h-4 rounded-full bg-electric-blue border-4 border-surface"></span>
+<div class="flex items-center justify-between gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">school</span>
+<span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">2016</span>
+</div>
+<h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bachelor of Technology (B.Tech)</h3>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Electronics &amp; Communication Engineering</p>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">GIET, Bhubaneswar</p>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- 11. WHAT I'M EXPLORING -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface-container-low reveal-section" id="exploring">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+<div class="lg:col-span-7 flex flex-col gap-gutter-md">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">07 / WHAT I'M EXPLORING</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">Building What's Next.</h2>
+<p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+              I believe backend engineering continues to evolve with cloud-native architectures, intelligent automation, and Generative AI.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm mt-gutter-sm">
+<div class="flex items-center gap-gutter-sm p-gutter-md rounded bg-surface-container border border-outline-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary text-title-md">hub</span>
+<span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Generative AI and LLMs</span>
+</div>
+<div class="flex items-center gap-gutter-sm p-gutter-md rounded bg-surface-container border border-outline-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary text-title-md">smart_toy</span>
+<span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Claude and AI-powered development</span>
+</div>
+<div class="flex items-center gap-gutter-sm p-gutter-md rounded bg-surface-container border border-outline-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">integration_instructions</span>
+<span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Model Context Protocol (MCP)</span>
+</div>
+<div class="flex items-center gap-gutter-sm p-gutter-md rounded bg-surface-container border border-outline-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">manage_search</span>
+<span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Retrieval-Augmented Generation (RAG)</span>
+</div>
+<div class="flex items-center gap-gutter-sm p-gutter-md rounded bg-surface-container border border-outline-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary text-title-md">api</span>
+<span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">AI integration with ASP.NET Core</span>
+</div>
+<div class="flex items-center gap-gutter-sm p-gutter-md rounded bg-surface-container border border-outline-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">architecture</span>
+<span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Intelligent enterprise application development</span>
+</div>
+</div>
+</div>
+<!-- Understated Illustration connecting .NET, APIs, Databases, and AI -->
+<div class="lg:col-span-5 rounded-lg bg-surface-container border border-outline-variant p-gutter-lg">
+<svg aria-label="Diagram connecting ASP.NET Core, REST APIs, SQL Server, and Generative AI with MCP and RAG" class="w-full h-auto" role="img" viewbox="0 0 380 240">
+<line stroke="#3B82F6" stroke-dasharray="4 3" stroke-width="1.5" x1="95" x2="190" y1="65" y2="120"></line>
+<line stroke="#3B82F6" stroke-dasharray="4 3" stroke-width="1.5" x1="95" x2="190" y1="175" y2="120"></line>
+<line stroke="#22D3EE" stroke-width="2" x1="190" x2="290" y1="120" y2="120"></line>
+<rect fill="#101827" height="54" rx="10" stroke="#2B303E" width="110" x="20" y="35"></rect>
+<text fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="75" y="59">ASP.NET Core</text>
+<text fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="75" y="75">REST APIs</text>
+<rect fill="#101827" height="54" rx="10" stroke="#2B303E" width="110" x="20" y="150"></rect>
+<text fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="75" y="174">SQL Server</text>
+<text fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="75" y="190">Enterprise Data</text>
+<rect fill="#002E6A" height="56" rx="10" stroke="#3B82F6" width="80" x="150" y="92"></rect>
+<text fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle" x="190" y="117">MCP / RAG</text>
+<text fill="#D8E2FF" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" x="190" y="133">Orchestration</text>
+<rect fill="#00363E" height="64" rx="12" stroke="#22D3EE" width="102" x="260" y="88"></rect>
+<text fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="311" y="116">Gen AI</text>
+<text fill="#A2EEFF" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" x="311" y="134">LLM Layer</text>
+</svg>
+</div>
+</div>
+</section>
+<!-- 12. PERSONAL BRANDING / CONTENT -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface reveal-section" id="brand">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+<div class="lg:col-span-7 flex flex-col gap-gutter-md">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">08 / KNOWLEDGE SHARING</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">TechClarityWithVijay</h2>
+<p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+              Sharing practical insights, technical knowledge, and real-world software engineering concepts.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">check_circle</span>
+<span>C# and .NET interview preparation</span>
+</div>
+<div class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">check_circle</span>
+<span>ASP.NET Core tutorials</span>
+</div>
+<div class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">check_circle</span>
+<span>SQL Server optimization</span>
+</div>
+<div class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">check_circle</span>
+<span>Backend architecture</span>
+</div>
+<div class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">check_circle</span>
+<span>Software engineering best practices</span>
+</div>
+<div class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-title-md">check_circle</span>
+<span>Generative AI for .NET developers</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5">
+<!-- COMPONENT: card-interactive -->
+<a class="rounded-lg bg-surface-container border border-electric-blue/50 p-gutter-xl flex flex-col gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-secondary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" href="https://linkedin.com/in/vijaynarayanmishra/" rel="noopener noreferrer" target="_blank">
+<header class="flex items-center justify-between">
+<div>
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">LinkedIn Profile</span>
+<h3 class="font-headline text-headline-sm text-on-surface mt-1" data-design-text-token="headline-sm">Connect with Vijay on LinkedIn</h3>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">arrow_outward</span>
+</header>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Follow TechClarityWithVijay for practical .NET backend engineering, SQL Server tuning, and enterprise architecture perspectives.
+              </p>
+<span class="font-mono text-mono-sm text-electric-blue" data-design-text-token="mono-sm">linkedin.com/in/vijaynarayanmishra/</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 13. CONTACT SECTION -->
+<section class="py-section-sm lg:py-section-lg border-b border-outline-variant bg-surface reveal-section" id="github">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+<div class="max-w-3xl flex flex-col gap-gutter-sm mb-gutter-xl">
+<span class="font-mono text-mono-sm text-secondary">09 / CODE &amp; KNOWLEDGE SHARING</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface">What You'll Find on GitHub</h2>
+<p class="font-body text-body-lg text-on-surface-variant">I use GitHub to document my engineering learning, share practical .NET examples, and build portfolio projects that demonstrate maintainable backend development.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">account_tree</span>
+<h3 class="font-title text-title-lg text-on-surface">ASP.NET Core Clean Architecture</h3>
+<p class="font-body text-body-sm text-on-surface-variant">A portfolio project exploring layered architecture, dependency injection, repository patterns, validation, exception handling, logging, and SQL Server integration.</p>
+<span class="font-mono text-mono-sm text-secondary">Planned / In Progress</span>
+</article>
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">psychology</span>
+<h3 class="font-title text-title-lg text-on-surface">C# Data Structures &amp; Algorithms</h3>
+<p class="font-body text-body-sm text-on-surface-variant">A structured C# practice repository covering arrays, strings, collections, searching, sorting, recursion, and problem-solving patterns.</p>
+<span class="font-mono text-mono-sm text-secondary">Learning Journey</span>
+</article>
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">extension</span>
+<h3 class="font-title text-title-lg text-on-surface">Design Patterns in .NET</h3>
+<p class="font-body text-body-sm text-on-surface-variant">Practical examples of creational, structural, and behavioral patterns, with a focus on readable and maintainable C# code.</p>
+<span class="font-mono text-mono-sm text-secondary">Planned / In Progress</span>
+</article>
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">api</span>
+<h3 class="font-title text-title-lg text-on-surface">Enterprise Web API</h3>
+<p class="font-body text-body-sm text-on-surface-variant">A sample REST API focused on authentication, authorization, validation, error handling, data access, testing, and Swagger documentation.</p>
+<span class="font-mono text-mono-sm text-secondary">Planned / In Progress</span>
+</article>
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue text-headline-md">hub</span>
+<h3 class="font-title text-title-lg text-on-surface">System Design Notes</h3>
+<p class="font-body text-body-sm text-on-surface-variant">Notes and diagrams covering scalability, caching, queues, databases, distributed systems, reliability, and API design.</p>
+<span class="font-mono text-mono-sm text-secondary">Learning Journey</span>
+</article>
+<article class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-secondary text-headline-md">auto_awesome</span>
+<h3 class="font-title text-title-lg text-on-surface">Generative AI with .NET</h3>
+<p class="font-body text-body-sm text-on-surface-variant">Exploring practical ways to connect .NET applications with LLM APIs, retrieval-augmented generation, and AI-assisted workflows.</p>
+<span class="font-mono text-mono-sm text-secondary">Exploring</span>
+</article>
+</div>
+<div class="mt-gutter-xl rounded-lg border border-electric-blue/40 bg-surface-container p-gutter-lg sm:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<h3 class="font-headline text-headline-sm text-on-surface">Explore my repositories</h3>
+<p class="font-body text-body-sm text-on-surface-variant">Visit my GitHub profile for code, experiments, and learning resources.</p>
+</div>
+<a class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:bg-electric-blue transition-colors whitespace-nowrap" href="https://github.com/Vjdotnet07" rel="noopener noreferrer" target="_blank">Visit GitHub <span aria-hidden="true" class="material-symbols-outlined">arrow_outward</span></a>
+</div>
+</div>
+</section><section class="py-section-sm lg:py-section-lg bg-surface-container-low reveal-section" id="contact">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+<div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+<div class="flex flex-col gap-gutter-sm">
+<span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">09 / GET IN TOUCH</span>
+<h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">Have a Project or Opportunity in Mind?</h2>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                I'm always interested in connecting with technology professionals, engineering teams, and organizations working on impactful software solutions.
+              </p>
+</div>
+<div class="flex flex-col gap-gutter-md">
+<a class="flex items-center gap-gutter-md text-body-md text-on-surface hover:text-electric-blue transition-colors" href="mailto:vjdotnet07@gmail.com">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">mail</span>
+<span>vjdotnet07@gmail.com</span>
+</a>
+<div class="flex items-center gap-gutter-md text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">call</span>
+<span class="tabular-nums">+91-6291646081 / +91-9355535966</span>
+</div>
+<div class="flex items-center gap-gutter-md text-body-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-electric-blue">location_on</span>
+<span>Delhi, India</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-gutter-sm">
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:bg-electric-blue transition-colors" href="mailto:vjdotnet07@gmail.com">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">mail</span>
+<span>Email Me</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:border-electric-blue transition-colors" href="https://linkedin.com/in/vijaynarayanmishra/" rel="noopener noreferrer" target="_blank">
+<span>Connect on LinkedIn</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_outward</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg hover:border-electric-blue transition-colors" href="https://github.com/Vjdotnet07" rel="noopener noreferrer" target="_blank">
+<span>View GitHub</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_outward</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-7">
+<form class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md" id="contact-form" onsubmit="handleMailtoSubmit(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<!-- COMPONENT: input-field-text -->
+<label class="flex flex-col gap-gutter-xs" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text">
+<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Name</span>
+<input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-electric-blue focus:ring-1 focus:ring-electric-blue focus:outline-none" id="contact-name" placeholder="Your full name" required="" type="text"/>
+</label>
+<label class="flex flex-col gap-gutter-xs" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon">
+<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</span>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none">mail</span>
+<input class="w-full rounded bg-surface-container-low border border-outline-variant pl-10 pr-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-electric-blue focus:ring-1 focus:ring-electric-blue focus:outline-none" id="contact-email" inputmode="email" placeholder="you@company.com" required="" type="email"/>
+</div>
+</label>
+</div>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Subject</span>
+<input class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-electric-blue focus:ring-1 focus:ring-electric-blue focus:outline-none" id="contact-subject" placeholder="Backend role, consulting, or collaboration" required="" type="text"/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Message</span>
+<textarea class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-electric-blue focus:ring-1 focus:ring-electric-blue focus:outline-none" id="contact-message" placeholder="Share details about your team, project, or opportunity..." required="" rows="4"></textarea>
+</label>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Opens a pre-filled draft in your email client to vjdotnet07@gmail.com.</span>
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:bg-electric-blue transition-colors whitespace-nowrap" type="submit">
+<span>Compose Email</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">send</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- 14. FOOTER -->
+<footer class="border-t border-outline-variant bg-surface py-gutter-xl">
+<div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-xs">
+<p class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Vijay Narayan Mishra</p>
+<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Senior .NET Backend Engineer — "Building scalable solutions. Creating meaningful impact."</p>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-lg">
+<a class="font-label text-label-lg text-on-surface-variant hover:text-electric-blue transition-colors" href="https://linkedin.com/in/vijaynarayanmishra/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-electric-blue transition-colors" href="https://github.com/Vjdotnet07" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a class="font-label text-label-lg text-on-surface-variant hover:text-electric-blue transition-colors" href="mailto:vjdotnet07@gmail.com">Email</a>
+<span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">© 2026 Vijay Narayan Mishra</span>
+</div>
+</div>
+</footer>
+</div>
+<!-- Resume Summary Modal -->
+<div aria-labelledby="resume-modal-title" aria-modal="true" class="fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-center justify-center p-gutter-md" hidden="" id="resume-modal" role="dialog">
+<div class="max-w-lg w-full rounded-lg bg-surface-container border border-outline p-gutter-xl flex flex-col gap-gutter-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm" id="resume-modal-title">Resume — Vijay Narayan Mishra</h3>
+<button aria-label="Close resume dialog" class="w-9 h-9 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface" onclick="closeResumeModal()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">close</span>
+</button>
+</div>
+<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Senior .NET Backend Engineer (7+ Years) across TCS, Deloitte, Infosys, and Capital Numbers. Specializing in ASP.NET Core, C#, REST APIs, SQL Server, and Azure DevOps.
+      </p><p class="font-body text-body-sm text-on-surface-variant">To enable direct download, place your latest PDF at <code class="font-mono text-secondary">assets/Vijay-Narayan-Mishra-Resume.pdf</code> in this repository.</p>
+<div class="flex flex-wrap gap-gutter-sm pt-gutter-sm"><a class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:bg-electric-blue" download="Vijay-Narayan-Mishra-Resume.pdf" href="assets/Vijay-Narayan-Mishra-Resume.pdf">Download PDF</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:bg-electric-blue" href="mailto:vjdotnet07@gmail.com?subject=Resume%20Request%20-%20Vijay%20Narayan%20Mishra">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">mail</span>
+<span>Request PDF via Email</span>
+</a>
+<a class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-surface-container-high border border-outline text-on-surface font-label text-label-lg hover:border-electric-blue" href="https://linkedin.com/in/vijaynarayanmishra/" rel="noopener noreferrer" target="_blank">
+<span>View LinkedIn</span>
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+<script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      var btn = document.getElementById('mobile-menu-btn');
+      var icon = document.getElementById('mobile-menu-icon');
+      var isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        icon.textContent = 'close';
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        icon.textContent = 'menu';
+      }
+    }
+
+    function closeMobileMenu() {
+      var menu = document.getElementById('mobile-menu');
+      var btn = document.getElementById('mobile-menu-btn');
+      var icon = document.getElementById('mobile-menu-icon');
+      menu.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+      icon.textContent = 'menu';
+    }
+
+    function togglePanel(id, btn) {
+      var panel = document.getElementById(id);
+      var isHidden = panel.hasAttribute('hidden');
+      var label = btn.querySelector('span:first-child');
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (isHidden) {
+        panel.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        label.textContent = 'Hide Details';
+        icon.classList.add('rotate-180');
+      } else {
+        panel.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        label.textContent = 'View Details';
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleCaseStudy(id, btn) {
+      var panel = document.getElementById(id);
+      var isHidden = panel.hasAttribute('hidden');
+      var label = btn.querySelector('span:first-child');
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (isHidden) {
+        panel.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        label.textContent = 'Hide Case Study';
+        icon.classList.add('rotate-180');
+      } else {
+        panel.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        label.textContent = 'View Case Study';
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    function openResumeModal() {
+      document.getElementById('resume-modal').removeAttribute('hidden');
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resume-modal').setAttribute('hidden', '');
+    }
+
+    function handleMailtoSubmit(e) {
+      e.preventDefault();
+      var name = document.getElementById('contact-name').value.trim();
+      var email = document.getElementById('contact-email').value.trim();
+      var subject = document.getElementById('contact-subject').value.trim();
+      var message = document.getElementById('contact-message').value.trim();
+      var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message;
+      window.location.href = 'mailto:vjdotnet07@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    (function initAnimations() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var counters = document.querySelectorAll('.counter');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            var target = parseInt(el.getAttribute('data-target'), 10);
+            var suffix = el.getAttribute('data-suffix') || '';
+            var start = 0;
+            var duration = 600;
+            var startTime = performance.now();
+            function tick(now) {
+              var progress = Math.min((now - startTime) / duration, 1);
+              var val = Math.round(start + (target - start) * progress);
+              el.textContent = val + suffix;
+              if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+            obs.unobserve(el);
+          });
+        }, { threshold: 0.2 });
+        counters.forEach(function(c) { obs.observe(c); });
+      }
+    })();
+  </script>
+</body></html>
